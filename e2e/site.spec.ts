@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 
 const BACKGROUND = "rgb(36, 36, 36)"; // #242424
 
-test("home renders centered 12px white coming soon in Geist Mono", async ({
+test("home renders centered 24px white coming soon in Geist Mono", async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
@@ -24,7 +24,7 @@ test("home renders centered 12px white coming soon in Geist Mono", async ({
   const label = page.locator("main p");
   await expect(label).toHaveText("coming soon");
   await expect(label).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(label).toHaveCSS("font-size", "12px");
+  await expect(label).toHaveCSS("font-size", "24px");
   await expect(label).toHaveCSS("font-family", /Geist Mono/);
 
   await page.evaluate(() => document.fonts.ready);
