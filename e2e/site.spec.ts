@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-// pytn.lol is a blank #242424 placeholder until the real site is designed.
+// pytn.lol is a #242424 coming-soon placeholder until the real site is designed.
 // Blog/projects routes are parked under src/pages/_* and not built; their
 // E2E tests live in git history (commit e127bb5) and come back with them.
 
 const BACKGROUND = "rgb(36, 36, 36)"; // #242424
 
-test("home is a blank #242424 page with metadata", async ({
+test("home renders centered 12px white coming soon in Geist Mono", async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
@@ -20,7 +20,32 @@ test("home is a blank #242424 page with metadata", async ({
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle("pytn.lol");
   await expect(page.locator("body")).toHaveCSS("background-color", BACKGROUND);
-  expect(await page.locator("body").innerText()).toBe("");
+
+  const label = page.locator("main p");
+  await expect(label).toHaveText("coming soon");
+  await expect(label).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(label).toHaveCSS("font-size", "12px");
+  await expect(label).toHaveCSS("font-family", /Geist Mono/);
+
+  await page.evaluate(() => document.fonts.ready);
+  const fontLoaded = await page.evaluate(() =>
+    [...document.fonts].some(
+      (f) => f.family.includes("Geist Mono") && f.status === "loaded",
+    ),
+  );
+  expect(fontLoaded).toBe(true);
+
+  const box = await label.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  expect(Math.abs(box!.x + box!.width / 2 - viewport!.width / 2)).toBeLessThan(
+    2,
+  );
+  expect(
+    Math.abs(box!.y + box!.height / 2 - viewport!.height / 2),
+  ).toBeLessThan(2);
+
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://pytn.lol/",

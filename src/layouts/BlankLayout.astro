@@ -1,6 +1,6 @@
 ---
-// Placeholder shell: full head metadata, empty body. The page is just the
-// background color from global.css until the real site is designed.
+// Placeholder shell: full head metadata, minimal body until the real site is
+// designed.
 import BaseHead from "~/components/BaseHead.astro";
 
 type Props = import("astro/types").ComponentProps<typeof BaseHead>;
@@ -11,5 +11,7 @@ type Props = import("astro/types").ComponentProps<typeof BaseHead>;
   <head>
     <BaseHead {...Astro.props} />
   </head>
-  <body></body>
+  <body>
+    <slot />
+  </body>
 </html>
